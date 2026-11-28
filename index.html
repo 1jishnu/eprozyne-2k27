@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07060f" />
+  <title>Eprozyne 2K27 · Event Registrations</title>
+  <meta name="description" content="Register for Eprozyne 2K27 events: Udbhava, Battle of Brains, Infinity Domain and Vibe2Build." />
+  <meta property="og:title" content="Eprozyne 2K27 · Event Registrations" />
+  <meta property="og:description" content="Register for Udbhava, Battle of Brains, Infinity Domain and Vibe2Build." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07060f;
+      --text: #f4f2ff;
+      --muted: #a59fc9;
+      --glass: rgba(255, 255, 255, 0.045);
+      --glass-border: rgba(255, 255, 255, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---------- Background ---------- */
+    .bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.55;
+      animation: float 18s ease-in-out infinite;
+    }
+    .blob.b1 { width: 55vmax; height: 55vmax; background: #6d28ff; top: -20vmax; left: -15vmax; }
+    .blob.b2 { width: 45vmax; height: 45vmax; background: #ff2d95; bottom: -18vmax; right: -12vmax; animation-delay: -6s; }
+    .blob.b3 { width: 35vmax; height: 35vmax; background: #00d4ff; top: 40%; left: 55%; opacity: 0.3; animation-delay: -12s; }
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(6vmax, 4vmax) scale(1.08); }
+      66% { transform: translate(-4vmax, 6vmax) scale(0.95); }
+    }
+    .grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+    }
+    canvas#stars { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+    /* ---------- Layout ---------- */
+    main {
+      position: relative; z-index: 1;
+      width: 100%; max-width: 600px;
+      margin: 0 auto;
+      padding: max(48px, env(safe-area-inset-top)) 16px max(40px, env(safe-area-inset-bottom));
+    }
+
+    /* ---------- Hero ---------- */
+    header { text-align: center; margin-bottom: 36px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--muted);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      animation: rise 0.7s ease both;
+    }
+    .chip .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #3ee08f; box-shadow: 0 0 10px #3ee08f;
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse { 50% { opacity: 0.35; } }
+
+    h1 {
+      font-family: "Orbitron", sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.3rem, 11vw, 4rem);
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+      margin-top: 18px;
+      background: linear-gradient(100deg, #ffffff 0%, #c4b5ff 30%, #ff6ec7 55%, #6ee7ff 80%, #ffffff 100%);
+      background-size: 250% auto;
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 28px rgba(160, 110, 255, 0.45));
+      animation: rise 0.8s 0.1s ease both, shine 6s linear infinite;
+    }
+    h1 .yr { display: block; font-size: 0.55em; letter-spacing: 0.35em; margin-top: 6px; }
+    @keyframes shine { to { background-position: 250% center; } }
+
+    .subhead {
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+      margin-top: 22px;
+      animation: rise 0.8s 0.2s ease both;
+    }
+    .subhead::before, .subhead::after {
+      content: ""; height: 1px; width: 48px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5));
+    }
+    .subhead::after { transform: scaleX(-1); }
+    h2.title {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.05rem, 4.5vw, 1.35rem);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+    header p {
+      color: var(--muted);
+      margin-top: 12px;
+      font-size: 0.95rem;
+      animation: rise 0.8s 0.3s ease both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---------- Event cards ---------- */
+    .events { display: grid; gap: 16px; }
+    .event {
+      position: relative;
+      display: flex; align-items: center; gap: 16px;
+      padding: 20px;
+      border-radius: 20px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      text-decoration: none; color: inherit;
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform 0.25s cubic-bezier(.2,.8,.2,1), border-color 0.25s, box-shadow 0.25s;
+      -webkit-tap-highlight-color: transparent;
+      animation: rise 0.7s ease both;
+    }
+    .event:nth-child(1) { animation-delay: 0.35s; }
+    .event:nth-child(2) { animation-delay: 0.45s; }
+    .event:nth-child(3) { animation-delay: 0.55s; }
+    .event:nth-child(4) { animation-delay: 0.65s; }
+
+    /* glow wash */
+    .event::before {
+      content: "";
+      position: absolute; inset: 0; z-index: -1;
+      background: radial-gradient(circle at 0% 50%, var(--c1), transparent 60%);
+      opacity: 0.18;
+      transition: opacity 0.3s;
+    }
+    /* shimmer sweep */
+    .event::after {
+      content: "";
+      position: absolute; top: 0; left: -60%;
+      width: 40%; height: 100%; z-index: -1;
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,0.12), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.6s ease;
+    }
+    .event:hover, .event:focus-visible {
+      transform: translateY(-4px);
+      border-color: var(--c1);
+      box-shadow: 0 14px 40px -12px var(--c1);
+      outline: none;
+    }
+    .event:hover::before, .event:focus-visible::before { opacity: 0.32; }
+    .event:hover::after { left: 130%; }
+    .event:active { transform: scale(0.98); }
+
+    .badge {
+      flex-shrink: 0;
+      width: 58px; height: 58px;
+      border-radius: 16px;
+      display: grid; place-items: center;
+      font-family: "Orbitron", sans-serif;
+      font-weight: 900; font-size: 1.05rem;
+      color: #fff;
+      background: linear-gradient(135deg, var(--c1), var(--c2));
+      box-shadow: 0 6px 22px -6px var(--c1), inset 0 1px 0 rgba(255,255,255,0.35);
+    }
+    .info { flex: 1; min-width: 0; }
+    .info h3 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.2rem; font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .info span {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .go {
+      flex-shrink: 0;
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      border: 1px solid var(--glass-border);
+      background: rgba(255,255,255,0.05);
+      transition: background 0.25s, transform 0.25s, border-color 0.25s;
+    }
+    .go svg { width: 18px; height: 18px; stroke: #fff; }
+    .event:hover .go {
+      background: linear-gradient(135deg, var(--c1), var(--c2));
+      border-color: transparent;
+      transform: translateX(3px) rotate(-45deg);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 36px;
+      opacity: 0.8;
+      animation: rise 0.8s 0.8s ease both;
+    }
+    footer b { color: var(--text); font-weight: 500; }
+
+    @media (max-width: 380px) {
+      .event { padding: 16px; gap: 12px; border-radius: 18px; }
+      .badge { width: 48px; height: 48px; font-size: 0.9rem; border-radius: 14px; }
+      .info h3 { font-size: 1.05rem; }
+      .go { width: 34px; height: 34px; }
+    }
+    @media (min-width: 700px) {
+      main { padding-top: 80px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="grid"></div>
+    <canvas id="stars"></canvas>
+  </div>
+
+  <main>
+    <header>
+      <span class="chip"><span class="dot"></span>Registrations open</span>
+      <h1>EPROZYNE<span class="yr">2K27</span></h1>
+      <div class="subhead"><h2 class="title">Event Registrations</h2></div>
+      <p>Pick your event and secure your spot</p>
+    </header>
+
+    <nav class="events" aria-label="Events">
+      <a class="event" style="--c1:#ff9f1c; --c2:#ff3d6e" href="https://forms.gle/XxJbR5TeGfcug3V4A" target="_blank" rel="noopener">
+        <div class="badge">U</div>
+        <div class="info"><h3>Udbhava</h3><span>Register now</span></div>
+        <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      </a>
+
+      <a class="event" style="--c1:#8b5cf6; --c2:#ec4899" href="https://forms.gle/wZ2KnntUwBU1QJQ66" target="_blank" rel="noopener">
+        <div class="badge">BB</div>
+        <div class="info"><h3>Battle of Brains</h3><span>Register now</span></div>
+        <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      </a>
+
+      <a class="event" style="--c1:#06b6d4; --c2:#6366f1" href="https://docs.google.com/forms/d/e/1FAIpQLSf2LtWM1Suzape0PdtskIOxx2Fz7CC2enOZcjI5944ZyHiS2Q/viewform" target="_blank" rel="noopener">
+        <div class="badge">∞</div>
+        <div class="info"><h3>Infinity Domain</h3><span>Register now</span></div>
+        <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      </a>
+
+      <a class="event" style="--c1:#22c55e; --c2:#06b6d4" href="https://forms.gle/bVZ44oo8kku7vjDe6" target="_blank" rel="noopener">
+        <div class="badge">V2B</div>
+        <div class="info"><h3>Vibe2Build</h3><span>Register now</span></div>
+        <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      </a>
+    </nav>
+
+    <footer><b>Eprozyne 2K27</b> · Each form opens in a new tab</footer>
+  </main>
+
+  <script>
+    // Twinkling starfield (lightweight, pauses when tab hidden)
+    (function () {
+      const c = document.getElementById('stars');
+      const ctx = c.getContext('2d');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let stars = [], w, h, dpr;
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = c.clientWidth; h = c.clientHeight;
+        c.width = w * dpr; c.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const count = Math.round((w * h) / 9000);
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.2 + 0.2,
+          p: Math.random() * Math.PI * 2,
+          s: Math.random() * 0.02 + 0.005
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (const s of stars) {
+          s.p += s.s;
+          ctx.globalAlpha = 0.35 + Math.sin(s.p) * 0.35;
+          ctx.fillStyle = '#fff';
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        if (!reduce) requestAnimationFrame(draw);
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+      draw();
+    })();
+  </script>
+</body>
+</html>
